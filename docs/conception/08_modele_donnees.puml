@@ -1,0 +1,124 @@
+@startuml modele_donnees
+title Modèle physique de données - MySQL (schéma V1)
+hide circle
+skinparam linetype ortho
+
+entity "utilisateurs" as utilisateurs {
+  * id : INT <<PK, AI>>
+  --
+  * nom : VARCHAR(120)
+  * email : VARCHAR(160) <<UNIQUE>>
+  * mot_de_passe : VARCHAR(255)
+  * role : VARCHAR(30) (ADMIN, TECHNICIEN, CLIENT)
+  specialite : VARCHAR(120)
+  * actif : BOOLEAN
+  * date_creation : DATETIME
+}
+
+entity "clients" as clients {
+  * id : INT <<PK, FK>>
+  --
+  adresse : VARCHAR(255)
+  telephone : VARCHAR(40)
+  * date_inscription : DATE
+}
+
+entity "offres" as offres {
+  * id : INT <<PK, AI>>
+  --
+  * nom : VARCHAR(120) <<UNIQUE>>
+  * debit_mbps : INT
+  * prix_mensuel : DECIMAL(10,2)
+  * duree_mois : INT
+  * type_connexion : VARCHAR(20)
+  * active : BOOLEAN
+}
+
+entity "abonnements" as abonnements {
+  * id : INT <<PK, AI>>
+  --
+  * client_id : INT <<FK>>
+  * offre_id : INT <<FK>>
+  * date_debut : DATE
+  * date_fin : DATE
+  * statut : VARCHAR(20)
+}
+
+entity "factures" as factures {
+  * id : INT <<PK, AI>>
+  --
+  * numero : VARCHAR(40) <<UNIQUE>>
+  * abonnement_id : INT <<FK>>
+  * periode : VARCHAR(7)
+  * date_emission : DATE
+  * date_echeance : DATE
+  * montant : DECIMAL(10,2)
+  * statut : VARCHAR(20)
+  ..
+  UNIQUE (abonnement_id, periode)
+}
+
+entity "paiements" as paiements {
+  * id : INT <<PK, AI>>
+  --
+  * facture_id : INT <<FK>>
+  * montant : DECIMAL(10,2)
+  * date_paiement : DATE
+  * mode_paiement : VARCHAR(20)
+}
+
+entity "equipements" as equipements {
+  * id : INT <<PK, AI>>
+  --
+  * nom : VARCHAR(120) <<UNIQUE>>
+  * type : VARCHAR(20)
+  * adresse_ip : VARCHAR(45)
+  localisation : VARCHAR(160)
+  * etat : VARCHAR(20)
+  * charge_pourcent : INT
+  derniere_verification : DATETIME
+}
+
+entity "alertes" as alertes {
+  * id : INT <<PK, AI>>
+  --
+  * equipement_id : INT <<FK>>
+  * niveau : VARCHAR(20)
+  * message : VARCHAR(500)
+  * date_alerte : DATETIME
+  * traitee : BOOLEAN
+  technicien_id : INT <<FK>>
+}
+
+entity "tickets" as tickets {
+  * id : INT <<PK, AI>>
+  --
+  * client_id : INT <<FK>>
+  technicien_id : INT <<FK>>
+  * sujet : VARCHAR(200)
+  description : VARCHAR(2000)
+  * priorite : VARCHAR(20)
+  * statut : VARCHAR(20)
+  * date_ouverture : DATETIME
+  date_cloture : DATETIME
+}
+
+entity "journal_activite" as journal {
+  * id : INT <<PK, AI>>
+  --
+  utilisateur_id : INT <<FK>>
+  * action : VARCHAR(500)
+  * date_action : DATETIME
+}
+
+utilisateurs ||--o| clients : "id (CASCADE)"
+clients ||--o{ abonnements : "client_id (CASCADE)"
+offres ||--o{ abonnements : offre_id
+abonnements ||--o{ factures : "abonnement_id (CASCADE)"
+factures ||--o{ paiements : "facture_id (CASCADE)"
+equipements ||--o{ alertes : "equipement_id (CASCADE)"
+utilisateurs |o--o{ alertes : "technicien_id (SET NULL)"
+clients ||--o{ tickets : "client_id (CASCADE)"
+utilisateurs |o--o{ tickets : "technicien_id (SET NULL)"
+utilisateurs |o--o{ journal : "utilisateur_id (SET NULL)"
+@enduml

@@ -1,0 +1,37 @@
+@startuml sequence_test_reseau
+title Séquence - Tester la connectivité d'un équipement
+autonumber
+actor Technicien
+boundary ReseauPage
+control ReseauService
+participant Session
+participant InetAddress
+entity Equipement
+participant EquipementDao
+participant AlerteDao
+database MySQL
+
+Technicien -> ReseauPage : « Tester » sur un équipement
+ReseauPage -> ReseauService : tester(equipement)
+ReseauService -> Session : require(RESEAU_EDIT)
+ReseauService -> InetAddress : getByName(ip).isReachable(timeout)
+InetAddress --> ReseauService : joignable (true / false)
+ReseauService -> Equipement : setDerniereVerification(now)
+alt état = MAINTENANCE
+  ReseauService -> ReseauService : aucune alerte
+else joignable et état = HORS_LIGNE
+  ReseauService -> Equipement : setEtat(EN_LIGNE)
+  ReseauService -> ReseauService : Alerte INFO « de nouveau joignable » (traitée)
+else non joignable
+  ReseauService -> Equipement : changerEtat(HORS_LIGNE)
+  Equipement --> ReseauService : Alerte CRITIQUE (si l'état change)
+end
+ReseauService -> EquipementDao : update(equipement)
+EquipementDao -> MySQL : UPDATE equipements
+opt alerte créée
+  ReseauService -> AlerteDao : insert(alerte)
+  AlerteDao -> MySQL : INSERT INTO alertes
+end
+ReseauService --> ReseauPage : TestResult(equipement, joignable, ms, alerte)
+ReseauPage --> Technicien : résultat + badge d'alerte mis à jour
+@enduml

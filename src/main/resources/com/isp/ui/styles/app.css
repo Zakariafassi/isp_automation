@@ -1,0 +1,1221 @@
+/* =====================================================================
+   ISP Automation — système visuel « Fibre & Signal ».
+   Couleurs : theme-light.css / theme-dark.css. Typographies :
+   Bahnschrift (affichage, chiffres), Segoe UI (texte), Cascadia Mono (technique).
+   ===================================================================== */
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-background-color: -c-bg;
+}
+
+.label { -fx-text-fill: -c-text; }
+.muted { -fx-text-fill: -c-text-2; }
+.muted-small { -fx-text-fill: -c-text-3; -fx-font-size: 11.5px; }
+.ikonli-font-icon { -fx-icon-color: -c-text-2; }
+.display { -fx-font-family: "Bahnschrift"; }
+.mono-text { -fx-font-family: "Cascadia Mono"; -fx-font-size: 12px; -fx-text-fill: -c-text-2; }
+.eyebrow {
+    -fx-font-family: "Bahnschrift";
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -c-primary-text;
+}
+.strong { -fx-font-family: "Segoe UI Semibold"; }
+
+/* =============================================================== shell */
+
+.main-layout { -fx-background-color: -c-bg; }
+.main-center { -fx-background-color: -c-bg; }
+
+/* ---- barre latérale (encre) */
+.sidebar {
+    -fx-background-color: -c-ink;
+    -fx-border-color: transparent -c-ink-line transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+.brand { -fx-padding: 20 18 14 18; }
+.brand-mark { -fx-cursor: hand; }
+.brand-word {
+    -fx-font-family: "Bahnschrift";
+    -fx-text-fill: -c-ink-strong;
+    -fx-font-size: 17px;
+}
+.brand-word-accent { -fx-font-family: "Bahnschrift"; -fx-text-fill: -c-ink-glow; -fx-font-size: 17px; }
+.brand-tag { -fx-text-fill: -c-ink-muted; -fx-font-size: 10.5px; }
+.brand-logo {
+    -fx-background-color: -c-ink-2;
+    -fx-background-radius: 10;
+    -fx-min-width: 40; -fx-min-height: 40; -fx-max-width: 40; -fx-max-height: 40;
+}
+.brand-logo .ikonli-font-icon { -fx-icon-color: #2EE6C5; }
+
+/* module « état du réseau » */
+.net-status {
+    -fx-background-color: -c-ink-2;
+    -fx-background-radius: 12;
+    -fx-border-color: -c-ink-line;
+    -fx-border-radius: 12;
+    -fx-padding: 11 12;
+    -fx-cursor: hand;
+}
+.net-status:hover { -fx-border-color: -c-ink-3; -fx-background-color: -c-ink-3; }
+.net-status-title { -fx-text-fill: -c-ink-strong; -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 12px; }
+.net-status-sub { -fx-text-fill: -c-ink-text; -fx-font-size: 11px; }
+.net-status-value { -fx-font-family: "Bahnschrift"; -fx-text-fill: -c-ink-strong; -fx-font-size: 15px; }
+.net-track { -fx-background-color: -c-ink-line; -fx-background-radius: 3; -fx-min-height: 4; -fx-max-height: 4; }
+.net-fill { -fx-background-color: -c-ink-glow; -fx-background-radius: 3; -fx-min-height: 4; -fx-max-height: 4; }
+.net-fill.warn { -fx-background-color: #FBB315; }
+.net-fill.bad { -fx-background-color: #EC4647; }
+
+.nav-scroll, .nav-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.nav-scroll { -fx-padding: 0; }
+.nav { -fx-padding: 4 12 12 12; -fx-background-color: transparent; }
+.nav-section {
+    -fx-font-family: "Bahnschrift";
+    -fx-text-fill: -c-ink-muted;
+    -fx-font-size: 10.5px;
+    -fx-padding: 16 10 6 10;
+}
+.nav-section-line { -fx-background-color: -c-ink-line; -fx-min-height: 1; -fx-max-height: 1; }
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 9;
+    -fx-padding: 8 10 8 0;
+    -fx-cursor: hand;
+    -fx-alignment: center-left;
+}
+.nav-indicator {
+    -fx-min-width: 3; -fx-max-width: 3; -fx-min-height: 18; -fx-max-height: 18;
+    -fx-background-radius: 0 3 3 0;
+    -fx-background-color: transparent;
+}
+.nav-button .nav-text { -fx-text-fill: -c-ink-text; -fx-font-size: 13px; }
+.nav-button .nav-icon { -fx-icon-color: -c-ink-muted; }
+.nav-button:hover { -fx-background-color: -c-sidebar-hover; }
+.nav-button:hover .nav-text { -fx-text-fill: -c-ink-strong; }
+.nav-button:hover .nav-icon { -fx-icon-color: -c-ink-text; }
+.nav-button:selected { -fx-background-color: -c-sidebar-active; }
+.nav-button:selected .nav-indicator {
+    -fx-background-color: -c-ink-glow;
+    -fx-effect: dropshadow(gaussian, rgba(46, 230, 197, 0.8), 8, 0.3, 0, 0);
+}
+.nav-button:selected .nav-text { -fx-text-fill: -c-ink-strong; -fx-font-family: "Segoe UI Semibold"; }
+.nav-button:selected .nav-icon { -fx-icon-color: -c-ink-glow; }
+.nav-button:focused { -fx-background-insets: 0; }
+.nav-counter {
+    -fx-background-color: rgba(236, 70, 71, 0.18);
+    -fx-background-radius: 10;
+    -fx-text-fill: #FF8A8B;
+    -fx-font-family: "Bahnschrift";
+    -fx-font-size: 11px;
+    -fx-padding: 1 7;
+}
+.sidebar.collapsed .nav-counter {
+    -fx-background-color: #EC4647;
+    -fx-text-fill: white;
+    -fx-font-size: 9.5px;
+    -fx-padding: 0 4;
+}
+
+.user-card {
+    -fx-padding: 12 14;
+    -fx-border-color: -c-ink-line transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+.user-name { -fx-text-fill: -c-ink-strong; -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 12.5px; }
+.user-role { -fx-text-fill: -c-ink-muted; -fx-font-size: 11px; }
+.sidebar .icon-button .ikonli-font-icon { -fx-icon-color: -c-ink-text; }
+.sidebar .icon-button:hover { -fx-background-color: -c-ink-3; }
+.sidebar .icon-button:hover .ikonli-font-icon { -fx-icon-color: -c-ink-strong; }
+.logout-button:hover .ikonli-font-icon { -fx-icon-color: #FF8A8B; }
+.sidebar .avatar { -fx-border-color: -c-ink-3; -fx-border-radius: 50%; -fx-border-width: 2; }
+
+/* ---- barre de commande */
+.topbar {
+    -fx-background-color: -c-bg;
+    -fx-padding: 14 30 6 22;
+    -fx-min-height: 62;
+}
+.crumb-section { -fx-text-fill: -c-text-3; -fx-font-size: 12.5px; }
+.crumb-sep { -fx-icon-color: -c-text-3; }
+.breadcrumb { -fx-text-fill: -c-text; -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 12.5px; }
+.command-button {
+    -fx-background-color: -c-surface;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 7 8 7 12;
+    -fx-cursor: hand;
+    -fx-pref-width: 290;
+}
+.command-button:hover { -fx-border-color: -c-border-strong; }
+.command-button .command-text { -fx-text-fill: -c-text-3; }
+.kbd {
+    -fx-background-color: -c-surface-3;
+    -fx-background-radius: 5;
+    -fx-padding: 1 6;
+    -fx-text-fill: -c-text-2;
+    -fx-font-family: "Cascadia Mono";
+    -fx-font-size: 10.5px;
+}
+.clock-chip {
+    -fx-background-color: -c-surface;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 6 12;
+}
+.clock-time { -fx-font-family: "Bahnschrift"; -fx-font-size: 15px; -fx-text-fill: -c-text; }
+.clock-date { -fx-text-fill: -c-text-3; -fx-font-size: 11.5px; }
+.topbar-button {
+    -fx-background-color: -c-surface;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-min-width: 36; -fx-min-height: 36;
+}
+.topbar-button:hover { -fx-border-color: -c-border-strong; -fx-background-color: -c-surface; }
+.topbar-button .ikonli-font-icon { -fx-icon-color: -c-text-2; }
+.topbar-button.plain { -fx-background-color: transparent; -fx-border-color: transparent; }
+.topbar-button.plain:hover { -fx-background-color: -c-surface-3; }
+.bell-count {
+    -fx-background-color: #DC3C3D;
+    -fx-background-radius: 9;
+    -fx-text-fill: white;
+    -fx-font-family: "Bahnschrift";
+    -fx-font-size: 10px;
+    -fx-padding: 0 5;
+    -fx-translate-x: 5;
+    -fx-translate-y: -5;
+}
+.profile-chip {
+    -fx-background-color: transparent;
+    -fx-background-radius: 22;
+    -fx-padding: 2 2 2 2;
+    -fx-cursor: hand;
+}
+.profile-chip:hover { -fx-background-color: -c-surface-3; }
+
+/* ---- palette de commandes */
+.palette {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 16;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 40, 0, 0, 14);
+}
+.palette-search { -fx-padding: 14 16; -fx-border-color: transparent transparent -c-border transparent; }
+.palette-search .text-field {
+    -fx-background-color: transparent; -fx-border-color: transparent; -fx-effect: null;
+    -fx-font-size: 15px; -fx-padding: 4 6;
+}
+.palette-list { -fx-padding: 8; }
+.palette-item { -fx-padding: 9 12; -fx-background-radius: 9; -fx-cursor: hand; }
+.palette-item:hover, .palette-item.active { -fx-background-color: -c-primary-soft; }
+.palette-item.active .palette-item-title { -fx-text-fill: -c-primary-text; }
+.palette-item-title { -fx-font-family: "Segoe UI Semibold"; }
+.palette-item-sub { -fx-text-fill: -c-text-3; -fx-font-size: 11.5px; }
+.palette-foot { -fx-padding: 10 16; -fx-border-color: -c-border transparent transparent transparent; }
+.palette-backdrop { -fx-background-color: rgba(4, 11, 13, 0.45); }
+
+/* =============================================================== pages */
+
+.page, .page > .viewport { -fx-background-color: -c-bg; -fx-background: -c-bg; }
+.page { -fx-padding: 0; }
+.page-content { -fx-padding: 10 30 40 30; }
+.page-header { -fx-padding: 4 0 2 0; }
+.page-title { -fx-font-family: "Bahnschrift"; -fx-font-size: 28px; -fx-text-fill: -c-text; }
+.page-subtitle { -fx-text-fill: -c-text-2; -fx-font-size: 13px; }
+.loading-screen { -fx-background-color: -c-bg; }
+
+/* ---- panneaux */
+.card, .panel {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 16;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 16;
+    -fx-padding: 20 22;
+    -fx-effect: dropshadow(gaussian, -c-shadow, 14, 0, 0, 3);
+}
+.panel.flush { -fx-padding: 0; }
+.panel.tinted { -fx-background-color: -c-surface-2; -fx-effect: null; }
+.card-title, .panel-title { -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 15px; -fx-text-fill: -c-text; }
+.card-subtitle, .panel-sub { -fx-text-fill: -c-text-3; -fx-font-size: 12px; }
+.panel-icon {
+    -fx-background-color: -c-surface-3;
+    -fx-background-radius: 9;
+    -fx-min-width: 30; -fx-min-height: 30; -fx-max-width: 30; -fx-max-height: 30;
+}
+.panel-icon .ikonli-font-icon { -fx-icon-color: -c-primary-text; }
+.section-label { -fx-font-family: "Segoe UI Semibold"; -fx-text-fill: -c-text; -fx-padding: 4 0 0 0; }
+.big-number { -fx-font-family: "Bahnschrift"; -fx-font-size: 30px; -fx-text-fill: -c-text; }
+.empty-note { -fx-text-fill: -c-text-2; -fx-padding: 8 0; -fx-graphic-text-gap: 8; }
+
+/* ---- bandeau de métriques (un seul panneau, séparateurs) */
+.metric-strip {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 16;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 16;
+    -fx-effect: dropshadow(gaussian, -c-shadow, 14, 0, 0, 3);
+}
+.metric { -fx-padding: 16 20 16 20; -fx-background-radius: 16; }
+.metric.clickable { -fx-cursor: hand; }
+.metric.clickable:hover { -fx-background-color: -c-surface-2; }
+.metric.clickable:hover .metric-go { -fx-opacity: 1; }
+.metric-go { -fx-opacity: 0; -fx-icon-color: -c-primary-text; }
+.metric-divider { -fx-background-color: -c-border; -fx-min-width: 1; -fx-max-width: 1; }
+.metric-label { -fx-text-fill: -c-text-2; -fx-font-size: 12px; -fx-font-family: "Segoe UI Semibold"; }
+.metric-value { -fx-font-family: "Bahnschrift"; -fx-font-size: 28px; -fx-text-fill: -c-text; }
+.metric-unit { -fx-font-family: "Bahnschrift"; -fx-font-size: 14px; -fx-text-fill: -c-text-3; }
+.metric-caption { -fx-text-fill: -c-text-3; -fx-font-size: 11.5px; }
+.metric-dot { -fx-min-width: 8; -fx-min-height: 8; -fx-max-width: 8; -fx-max-height: 8; -fx-background-radius: 4; }
+.dot-primary { -fx-background-color: -c-primary; }
+.dot-success { -fx-background-color: -c-success; }
+.dot-warning { -fx-background-color: -c-warning; }
+.dot-danger { -fx-background-color: -c-danger; }
+.dot-info { -fx-background-color: -c-info; }
+.dot-neutral { -fx-background-color: -c-neutral; }
+.trend {
+    -fx-font-size: 11.5px;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-background-radius: 6;
+    -fx-padding: 1 6;
+    -fx-graphic-text-gap: 3;
+}
+.trend-up { -fx-background-color: -c-success-soft; -fx-text-fill: -c-success-text; }
+.trend-up .ikonli-font-icon { -fx-icon-color: -c-success-text; }
+.trend-down { -fx-background-color: -c-danger-soft; -fx-text-fill: -c-danger-text; }
+.trend-down .ikonli-font-icon { -fx-icon-color: -c-danger-text; }
+
+/* ---- bandeau opérationnel (encre) */
+.hero {
+    -fx-background-color:
+        radial-gradient(center 88% 0%, radius 70%, rgba(46, 230, 197, 0.20), transparent),
+        radial-gradient(center 0% 100%, radius 60%, rgba(37, 125, 224, 0.14), transparent),
+        linear-gradient(to bottom right, -c-ink-2, -c-ink);
+    -fx-background-radius: 20;
+    -fx-padding: 24 26;
+    -fx-effect: dropshadow(gaussian, rgba(4, 11, 13, 0.25), 24, 0, 0, 8);
+}
+.hero .label { -fx-text-fill: -c-ink-strong; }
+.hero .trend-up { -fx-background-color: rgba(83, 197, 86, 0.16); -fx-text-fill: #7EE081; }
+.hero .trend-up .ikonli-font-icon { -fx-icon-color: #7EE081; }
+.hero .trend-down { -fx-background-color: rgba(236, 70, 71, 0.18); -fx-text-fill: #FF8A8B; }
+.hero .trend-down .ikonli-font-icon { -fx-icon-color: #FF8A8B; }
+.hero-eyebrow { -fx-font-family: "Bahnschrift"; -fx-text-fill: #2EE6C5 !important; -fx-font-size: 11.5px; }
+.hero-title { -fx-font-family: "Bahnschrift"; -fx-font-size: 26px; }
+.hero-text { -fx-text-fill: -c-ink-text !important; -fx-font-size: 12.5px; }
+.hero-figure { -fx-font-family: "Bahnschrift"; -fx-font-size: 34px; }
+.hero-unit { -fx-font-family: "Bahnschrift"; -fx-font-size: 15px; -fx-text-fill: -c-ink-text !important; }
+.hero-label { -fx-text-fill: -c-ink-text !important; -fx-font-size: 11.5px; -fx-font-family: "Segoe UI Semibold"; }
+.hero-divider { -fx-background-color: rgba(255, 255, 255, 0.08); -fx-min-width: 1; -fx-max-width: 1; }
+.hero-hline { -fx-background-color: rgba(255, 255, 255, 0.08); -fx-min-height: 1; -fx-max-height: 1; }
+.hero .icon-button .ikonli-font-icon { -fx-icon-color: -c-ink-text; }
+.hero .icon-button:hover { -fx-background-color: rgba(46, 230, 197, 0.14); }
+.hero .icon-button:hover .ikonli-font-icon { -fx-icon-color: #2EE6C5; }
+.hero-chip {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-background-radius: 10; -fx-border-radius: 10;
+    -fx-padding: 8 12;
+    -fx-cursor: hand;
+}
+.hero-chip:hover { -fx-background-color: rgba(255, 255, 255, 0.10); }
+.hero-chip .ikonli-font-icon { -fx-icon-color: #2EE6C5; }
+.hero-chip.alert .ikonli-font-icon { -fx-icon-color: #FF8A8B; }
+.hero-chip.warn .ikonli-font-icon { -fx-icon-color: #FBC94A; }
+.hero-chip-value { -fx-font-family: "Bahnschrift"; -fx-font-size: 18px; }
+.hero .btn-hero {
+    -fx-background-color: #2EE6C5;
+    -fx-text-fill: #03201C;
+    -fx-background-radius: 10;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 8;
+}
+.hero .btn-hero .ikonli-font-icon { -fx-icon-color: #03201C; }
+.hero .btn-hero:hover { -fx-background-color: #5BF0D5; }
+.hero .btn-hero-ghost {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-border-color: rgba(255, 255, 255, 0.14);
+    -fx-border-radius: 10; -fx-background-radius: 10;
+    -fx-text-fill: -c-ink-strong;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-padding: 7 13;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 8;
+}
+.hero .btn-hero-ghost .ikonli-font-icon { -fx-icon-color: -c-ink-strong; }
+.hero .btn-hero-ghost:hover { -fx-background-color: rgba(255, 255, 255, 0.12); }
+.hero .btn-hero-ghost:disabled, .hero .btn-hero:disabled { -fx-opacity: 0.6; }
+.hero .button-spinner { -fx-progress-color: #2EE6C5; }
+
+/* jauges & visualisations dessinées */
+.gauge-track { -fx-stroke: -c-surface-3; }
+.hero .gauge-track { -fx-stroke: rgba(255, 255, 255, 0.08); }
+.gauge-value { -fx-stroke: -c-primary; }
+.hero .gauge-value { -fx-stroke: #2EE6C5; }
+.gauge-value.warn { -fx-stroke: #FBB315; }
+.gauge-value.bad { -fx-stroke: #EC4647; }
+.gauge-figure { -fx-font-family: "Bahnschrift"; -fx-font-size: 24px; -fx-text-fill: -c-text; }
+.gauge-caption { -fx-text-fill: -c-text-3; -fx-font-size: 10.5px; }
+.hero .gauge-caption { -fx-text-fill: -c-ink-text !important; }
+
+.spark-line { -fx-stroke: -c-primary; -fx-stroke-width: 2; -fx-fill: transparent; }
+.hero .spark-line { -fx-stroke: #2EE6C5; }
+.spark-area { -fx-fill: -c-signal-soft; -fx-stroke: transparent; }
+.hero .spark-area { -fx-fill: rgba(46, 230, 197, 0.14); }
+.spark-dot { -fx-fill: -c-primary; -fx-stroke: -c-surface; -fx-stroke-width: 2; }
+.hero .spark-dot { -fx-fill: #2EE6C5; -fx-stroke: -c-ink-2; }
+
+.donut-hole { -fx-fill: -c-surface; }
+.donut-center-value { -fx-font-family: "Bahnschrift"; -fx-font-size: 26px; -fx-text-fill: -c-text; }
+.donut-center-label { -fx-text-fill: -c-text-3; -fx-font-size: 11px; }
+.legend-row { -fx-padding: 6 8; -fx-background-radius: 8; }
+.legend-row:hover { -fx-background-color: -c-surface-2; }
+.legend-swatch { -fx-min-width: 10; -fx-min-height: 10; -fx-max-width: 10; -fx-max-height: 10; -fx-background-radius: 3; }
+.legend-name { -fx-text-fill: -c-text; }
+.legend-value { -fx-font-family: "Bahnschrift"; -fx-font-size: 14px; -fx-text-fill: -c-text; }
+.legend-share { -fx-text-fill: -c-text-3; -fx-font-size: 11.5px; -fx-min-width: 46; -fx-alignment: center-right; }
+.cat-1 { -fx-background-color: -c-cat-1; -fx-fill: -c-cat-1; }
+.cat-2 { -fx-background-color: -c-cat-2; -fx-fill: -c-cat-2; }
+.cat-3 { -fx-background-color: -c-cat-3; -fx-fill: -c-cat-3; }
+.cat-4 { -fx-background-color: -c-cat-4; -fx-fill: -c-cat-4; }
+.cat-5 { -fx-background-color: -c-cat-5; -fx-fill: -c-cat-5; }
+.cat-6 { -fx-background-color: -c-cat-6; -fx-fill: -c-cat-6; }
+.cat-7 { -fx-background-color: -c-cat-7; -fx-fill: -c-cat-7; }
+.cat-8 { -fx-background-color: -c-cat-8; -fx-fill: -c-cat-8; }
+.donut-slice { -fx-stroke: -c-surface; -fx-stroke-width: 2; }
+.donut-slice:hover { -fx-opacity: 0.85; -fx-cursor: hand; }
+
+/* barre segmentée */
+.segment-bar { -fx-min-height: 12; -fx-pref-height: 12; -fx-max-height: 12; }
+.segment-part { -fx-background-radius: 4; -fx-min-height: 12; }
+.segment-part:hover { -fx-opacity: 0.85; }
+.fill-success { -fx-background-color: -c-success; }
+.fill-warning { -fx-background-color: -c-warning; }
+.fill-danger { -fx-background-color: -c-danger; }
+.fill-info { -fx-background-color: -c-info; }
+.fill-neutral { -fx-background-color: -c-neutral; }
+.fill-primary { -fx-background-color: -c-primary; }
+.fill-track { -fx-background-color: -c-surface-3; }
+.seg-legend-label { -fx-text-fill: -c-text-2; -fx-font-size: 12px; }
+.seg-legend-value { -fx-font-family: "Bahnschrift"; -fx-font-size: 18px; -fx-text-fill: -c-text; }
+.seg-legend-sub { -fx-text-fill: -c-text-3; -fx-font-size: 11.5px; }
+
+/* chaîne de traitement (tickets) */
+.pipeline { -fx-spacing: 0; }
+.stage {
+    -fx-background-color: -c-surface;
+    -fx-border-color: -c-border;
+    -fx-border-width: 1;
+    -fx-padding: 14 18;
+    -fx-cursor: hand;
+}
+.stage:hover { -fx-background-color: -c-surface-2; }
+.stage.first { -fx-background-radius: 14 0 0 14; -fx-border-radius: 14 0 0 14; }
+.stage.last { -fx-background-radius: 0 14 14 0; -fx-border-radius: 0 14 14 0; }
+.stage.selected { -fx-background-color: -c-primary-soft; -fx-border-color: -c-primary; }
+.stage-value { -fx-font-family: "Bahnschrift"; -fx-font-size: 28px; -fx-text-fill: -c-text; }
+.stage-label { -fx-font-family: "Segoe UI Semibold"; -fx-text-fill: -c-text; }
+.stage-sub { -fx-text-fill: -c-text-3; -fx-font-size: 11.5px; }
+.stage-arrow { -fx-icon-color: -c-text-3; }
+.stage-bar { -fx-min-height: 3; -fx-max-height: 3; -fx-background-radius: 2; }
+
+/* vue tableau (kanban) */
+.board-column {
+    -fx-background-color: -c-surface-2;
+    -fx-background-radius: 14;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 14;
+    -fx-padding: 12;
+}
+.board-head { -fx-padding: 2 4 6 4; }
+.board-title { -fx-font-family: "Segoe UI Semibold"; }
+.board-count {
+    -fx-background-color: -c-surface-3; -fx-background-radius: 8; -fx-padding: 0 7;
+    -fx-font-family: "Bahnschrift"; -fx-text-fill: -c-text-2;
+}
+.board-card {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 11;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 11;
+    -fx-padding: 11 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, -c-shadow, 6, 0, 0, 1);
+}
+.board-card:hover { -fx-border-color: -c-primary; -fx-effect: dropshadow(gaussian, -c-shadow-strong, 14, 0, 0, 4); }
+.board-card-title { -fx-font-family: "Segoe UI Semibold"; -fx-text-fill: -c-text; }
+.board-card-meta { -fx-text-fill: -c-text-3; -fx-font-size: 11.5px; }
+.prio-strip { -fx-min-width: 3; -fx-max-width: 3; -fx-background-radius: 2; }
+
+/* carte topologique du réseau */
+.topology {
+    -fx-background-color:
+        radial-gradient(center 50% 50%, radius 60%, rgba(46, 230, 197, 0.10), transparent),
+        linear-gradient(to bottom, -c-ink-2, -c-ink);
+    -fx-background-radius: 20;
+}
+.topo-link { -fx-stroke: rgba(143, 167, 172, 0.22); -fx-stroke-width: 1.2; }
+.topo-link.down { -fx-stroke: rgba(236, 70, 71, 0.55); -fx-stroke-dash-array: 4 4; }
+.topo-link.warn { -fx-stroke: rgba(251, 179, 21, 0.5); }
+.topo-ring { -fx-stroke: rgba(143, 167, 172, 0.10); -fx-fill: transparent; -fx-stroke-dash-array: 2 6; }
+.topo-core { -fx-fill: #0F2328; -fx-stroke: #2EE6C5; -fx-stroke-width: 2; }
+.topo-node { -fx-stroke-width: 2; -fx-cursor: hand; }
+.topo-node.ok { -fx-fill: #0F2328; -fx-stroke: #2EE6C5; }
+.topo-node.warn { -fx-fill: #2B2210; -fx-stroke: #FBB315; }
+.topo-node.down { -fx-fill: #2E1517; -fx-stroke: #EC4647; }
+.topo-node.maint { -fx-fill: #0D2236; -fx-stroke: #8CC0F7; }
+.topo-node:hover { -fx-stroke-width: 3; }
+.topo-icon.ok { -fx-icon-color: #2EE6C5; }
+.topo-icon.warn { -fx-icon-color: #FBB315; }
+.topo-icon.down { -fx-icon-color: #FF8A8B; }
+.topo-icon.maint { -fx-icon-color: #8CC0F7; }
+.topo-core-icon { -fx-icon-color: #2EE6C5; }
+.topo-label { -fx-text-fill: #C9DBD8; -fx-font-size: 11px; }
+.topo-label-ip { -fx-text-fill: #567278; -fx-font-family: "Cascadia Mono"; -fx-font-size: 10px; }
+.topo-pulse { -fx-fill: transparent; -fx-stroke: #2EE6C5; -fx-stroke-width: 1.5; }
+.topo-pulse.down { -fx-stroke: #EC4647; }
+.topo-legend .label { -fx-text-fill: -c-ink-text; -fx-font-size: 11px; }
+.packet { -fx-fill: #2EE6C5; -fx-effect: dropshadow(gaussian, #2EE6C5, 6, 0.4, 0, 0); }
+
+/* flux d'alertes (panneau encre) */
+.feed-item {
+    -fx-background-color: rgba(255, 255, 255, 0.04);
+    -fx-background-radius: 10;
+    -fx-padding: 10 12;
+}
+.feed-item .label { -fx-text-fill: -c-ink-strong; }
+.feed-meta { -fx-text-fill: -c-ink-text !important; -fx-font-size: 11px; }
+.sev-bar { -fx-min-width: 3; -fx-max-width: 3; -fx-background-radius: 2; }
+.sev-critique { -fx-background-color: #EC4647; }
+.sev-avertissement { -fx-background-color: #FBB315; }
+.sev-info { -fx-background-color: #8CC0F7; }
+
+/* bulles d'icônes teintées */
+.icon-bubble {
+    -fx-background-radius: 12;
+    -fx-min-width: 42; -fx-min-height: 42; -fx-max-width: 42; -fx-max-height: 42;
+}
+.icon-bubble-lg { -fx-min-width: 56; -fx-min-height: 56; -fx-max-width: 56; -fx-max-height: 56; -fx-background-radius: 16; }
+.icon-bubble-sm {
+    -fx-background-radius: 9;
+    -fx-min-width: 32; -fx-min-height: 32; -fx-max-width: 32; -fx-max-height: 32;
+}
+.tone-primary { -fx-background-color: -c-primary-soft; }
+.tone-primary .ikonli-font-icon { -fx-icon-color: -c-primary-text; }
+.tone-success { -fx-background-color: -c-success-soft; }
+.tone-success .ikonli-font-icon { -fx-icon-color: -c-success-text; }
+.tone-warning { -fx-background-color: -c-warning-soft; }
+.tone-warning .ikonli-font-icon { -fx-icon-color: -c-warning-text; }
+.tone-danger { -fx-background-color: -c-danger-soft; }
+.tone-danger .ikonli-font-icon { -fx-icon-color: -c-danger-text; }
+.tone-info { -fx-background-color: -c-info-soft; }
+.tone-info .ikonli-font-icon { -fx-icon-color: -c-info-text; }
+.tone-neutral { -fx-background-color: -c-neutral-soft; }
+.tone-neutral .ikonli-font-icon { -fx-icon-color: -c-neutral-text; }
+
+/* listes */
+.list-title { -fx-text-fill: -c-text; -fx-font-size: 13px; }
+.list-title-lg { -fx-text-fill: -c-text; -fx-font-size: 14.5px; -fx-font-family: "Segoe UI Semibold"; }
+.list-sub { -fx-text-fill: -c-text-3; -fx-font-size: 11.5px; }
+.activity-row {
+    -fx-padding: 10 0;
+    -fx-border-color: transparent transparent -c-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.timeline-row { -fx-padding: 0 0 14 0; }
+.timeline-dot {
+    -fx-min-width: 10; -fx-min-height: 10; -fx-max-width: 10; -fx-max-height: 10;
+    -fx-background-radius: 5;
+    -fx-background-color: -c-surface;
+    -fx-border-color: -c-primary; -fx-border-width: 2; -fx-border-radius: 5;
+}
+.timeline-line { -fx-background-color: -c-border; -fx-min-width: 2; -fx-max-width: 2; }
+.metric-row {
+    -fx-padding: 10 12;
+    -fx-background-color: -c-surface-2;
+    -fx-background-radius: 10;
+}
+.metric-row-value { -fx-font-family: "Bahnschrift"; -fx-text-fill: -c-text; -fx-font-size: 16px; }
+.state-count { -fx-font-family: "Bahnschrift"; -fx-text-fill: -c-text; -fx-font-size: 15px; }
+.tile {
+    -fx-padding: 14 16;
+    -fx-background-color: -c-surface-2;
+    -fx-background-radius: 12;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 12;
+}
+.chip {
+    -fx-background-color: -c-surface-3;
+    -fx-background-radius: 20;
+    -fx-padding: 4 10;
+    -fx-text-fill: -c-text-2;
+    -fx-font-size: 12px;
+    -fx-graphic-text-gap: 6;
+}
+.chip .chip-count { -fx-font-family: "Bahnschrift"; -fx-text-fill: -c-text; }
+.chip.clickable { -fx-cursor: hand; }
+.chip.clickable:hover { -fx-background-color: -c-primary-soft; }
+
+/* =============================================================== boutons */
+
+.button, .toggle-button { -fx-cursor: hand; -fx-font-size: 13px; }
+
+.btn-primary {
+    -fx-background-color: -c-primary;
+    -fx-background-radius: 10;
+    -fx-text-fill: -c-on-primary;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-padding: 8 16;
+    -fx-graphic-text-gap: 8;
+    -fx-effect: dropshadow(gaussian, rgba(11, 122, 116, 0.30), 10, 0, 0, 3);
+}
+.btn-primary .ikonli-font-icon { -fx-icon-color: -c-on-primary; }
+.btn-primary:hover { -fx-background-color: -c-primary-hover; }
+.btn-primary:pressed { -fx-background-color: -c-primary-pressed; -fx-translate-y: 1; }
+.btn-primary:disabled { -fx-opacity: 0.6; }
+.btn-large { -fx-padding: 12 18; -fx-font-size: 14px; }
+
+.btn-secondary {
+    -fx-background-color: -c-surface;
+    -fx-border-color: -c-border-strong;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: -c-text;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-padding: 7 14;
+    -fx-graphic-text-gap: 8;
+}
+.btn-secondary:hover { -fx-background-color: -c-surface-2; -fx-border-color: -c-primary; }
+.btn-secondary:hover .ikonli-font-icon { -fx-icon-color: -c-primary-text; }
+.btn-secondary:pressed { -fx-translate-y: 1; }
+.btn-icon-only { -fx-padding: 7 9; }
+.btn-small { -fx-padding: 5 10; -fx-font-size: 12px; }
+
+.btn-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: -c-text-2;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-padding: 8 14;
+    -fx-background-radius: 10;
+}
+.btn-ghost:hover { -fx-background-color: -c-surface-3; -fx-text-fill: -c-text; }
+
+.btn-danger {
+    -fx-background-color: -c-danger;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-padding: 8 16;
+}
+.btn-danger:hover { -fx-background-color: derive(-c-danger, -12%); }
+
+.btn-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: -c-primary-text;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-padding: 4 6;
+    -fx-graphic-text-gap: 2;
+}
+.btn-link .ikonli-font-icon { -fx-icon-color: -c-primary-text; }
+.btn-link:hover { -fx-underline: true; }
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 9;
+    -fx-padding: 7;
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+}
+.icon-button:hover { -fx-background-color: -c-surface-3; }
+.icon-button:hover .ikonli-font-icon { -fx-icon-color: -c-primary-text; }
+.row-action .ikonli-font-icon { -fx-icon-color: -c-text-3; }
+.row-action.tone-danger, .row-action.tone-default { -fx-background-color: transparent; }
+.row-action.tone-danger:hover { -fx-background-color: -c-danger-soft; }
+.row-action.tone-danger:hover .ikonli-font-icon { -fx-icon-color: -c-danger-text; }
+.row-action.tone-default:hover { -fx-background-color: -c-primary-soft; }
+
+.button-spinner { -fx-progress-color: white; }
+.btn-secondary .button-spinner { -fx-progress-color: -c-primary; }
+
+.hyperlink.subtle-link { -fx-text-fill: -c-text-2; -fx-border-color: transparent; }
+.hyperlink.subtle-link .ikonli-font-icon { -fx-icon-color: -c-text-3; }
+.hyperlink.subtle-link:hover { -fx-text-fill: -c-primary-text; }
+
+/* =============================================================== champs */
+
+.text-field, .password-field, .text-area, .combo-box, .date-picker, .spinner {
+    -fx-background-color: -c-input;
+    -fx-background-radius: 10;
+    -fx-border-color: -c-border-strong;
+    -fx-border-radius: 10;
+    -fx-text-fill: -c-text;
+    -fx-prompt-text-fill: -c-text-3;
+}
+.text-field, .password-field { -fx-padding: 8 12; }
+.text-area { -fx-padding: 4; }
+.text-area .content { -fx-background-color: -c-input; -fx-background-radius: 9; -fx-padding: 6 8; }
+.text-area .scroll-pane { -fx-background-color: transparent; }
+.text-field:hover, .password-field:hover, .combo-box:hover, .date-picker:hover, .spinner:hover { -fx-border-color: -c-text-3; }
+.text-field:focused, .password-field:focused, .text-area:focused,
+.combo-box:focused, .date-picker:focused, .spinner:focused, .combo-box:showing {
+    -fx-border-color: -c-primary;
+    -fx-effect: dropshadow(gaussian, rgba(20, 184, 158, 0.28), 7, 0.45, 0, 0);
+}
+.text-field:disabled, .combo-box:disabled { -fx-opacity: 0.55; }
+.combo-box { -fx-padding: 1 4; }
+.combo-box .list-cell { -fx-text-fill: -c-text; -fx-padding: 6 8; -fx-background-color: transparent; }
+.combo-box .arrow, .date-picker .arrow, .spinner .increment-arrow, .spinner .decrement-arrow { -fx-background-color: -c-text-2; }
+.combo-box .arrow-button, .date-picker .arrow-button { -fx-background-color: transparent; }
+.combo-box .text-field, .date-picker .text-field, .spinner .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: null;
+    -fx-padding: 7 10;
+}
+.spinner .increment-arrow-button, .spinner .decrement-arrow-button { -fx-background-color: transparent; }
+.combo-box-popup .list-view, .context-menu, .app-menu {
+    -fx-background-color: -c-surface;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, -c-shadow-strong, 22, 0, 0, 8);
+}
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -c-text;
+    -fx-padding: 8 10;
+    -fx-background-radius: 7;
+}
+.combo-box-popup .list-view .list-cell:hover { -fx-background-color: -c-surface-3; }
+.combo-box-popup .list-view .list-cell:selected { -fx-background-color: -c-primary-soft; -fx-text-fill: -c-primary-text; }
+.context-menu .menu-item { -fx-background-radius: 7; -fx-padding: 8 12; }
+.context-menu .menu-item .label { -fx-text-fill: -c-text; }
+.context-menu .menu-item:focused { -fx-background-color: -c-surface-3; }
+.context-menu .menu-item.tone-danger .label { -fx-text-fill: -c-danger-text; }
+.context-menu .menu-item.tone-danger .ikonli-font-icon { -fx-icon-color: -c-danger-text; }
+.context-menu .menu-item.tone-danger:focused { -fx-background-color: -c-danger-soft; }
+
+.form-label { -fx-text-fill: -c-text-2; -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 12px; }
+.form-note { -fx-text-fill: -c-text-2; -fx-font-size: 12px; -fx-graphic-text-gap: 6; }
+.form-error, .notice-error {
+    -fx-background-color: -c-danger-soft;
+    -fx-text-fill: -c-danger-text;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12;
+    -fx-graphic-text-gap: 8;
+}
+.form-error .ikonli-font-icon, .notice-error .ikonli-font-icon { -fx-icon-color: -c-danger-text; }
+.notice-box {
+    -fx-background-color: -c-primary-soft;
+    -fx-text-fill: -c-primary-text;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12;
+    -fx-graphic-text-gap: 8;
+}
+.notice-box .ikonli-font-icon { -fx-icon-color: -c-primary-text; }
+.notice-box.notice-success { -fx-background-color: -c-success-soft; -fx-text-fill: -c-success-text; }
+.notice-box.notice-success .ikonli-font-icon { -fx-icon-color: -c-success-text; }
+.notice-box.notice-error { -fx-background-color: -c-danger-soft; -fx-text-fill: -c-danger-text; }
+.readonly-value {
+    -fx-background-color: -c-surface-2;
+    -fx-background-radius: 10;
+    -fx-padding: 8 12;
+    -fx-text-fill: -c-text-2;
+}
+
+.check-box .box, .app-check .box {
+    -fx-background-color: -c-input;
+    -fx-border-color: -c-border-strong;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+.check-box:selected .box { -fx-background-color: -c-primary; -fx-border-color: -c-primary; }
+.check-box:selected .mark { -fx-background-color: -c-on-primary; }
+.check-box .label, .app-check { -fx-text-fill: -c-text; }
+
+.slider .track { -fx-background-color: -c-surface-3; -fx-background-radius: 4; }
+.slider .thumb { -fx-background-color: -c-primary; -fx-background-radius: 10; }
+.slider .axis { -fx-tick-label-fill: -c-text-3; }
+
+/* commutateur à segments (Liste / Tableau, Graphique / Valeurs) */
+.segmented {
+    -fx-background-color: -c-surface-3;
+    -fx-background-radius: 10;
+    -fx-padding: 3;
+    -fx-spacing: 2;
+}
+.segment {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 5 10;
+    -fx-text-fill: -c-text-2;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-font-size: 12px;
+    -fx-graphic-text-gap: 6;
+}
+.segment:hover { -fx-text-fill: -c-text; }
+.segment:selected { -fx-background-color: -c-surface; -fx-text-fill: -c-text; -fx-effect: dropshadow(gaussian, -c-shadow-strong, 5, 0, 0, 1); }
+.segment:selected .ikonli-font-icon { -fx-icon-color: -c-primary-text; }
+
+/* =============================================================== tableaux */
+
+.data-table {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 16;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 16;
+    -fx-effect: dropshadow(gaussian, -c-shadow, 14, 0, 0, 3);
+}
+.table-toolbar { -fx-padding: 14 16; }
+.search-box {
+    -fx-background-color: -c-surface-2;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 0 0 0 10;
+}
+.search-box:focus-within { -fx-border-color: -c-primary; -fx-background-color: -c-input; }
+.search-icon { -fx-icon-color: -c-text-3; }
+.search-box .search-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: null;
+    -fx-padding: 8 12 8 6;
+}
+.filter-combo { -fx-pref-width: 170; -fx-background-color: -c-surface-2; -fx-border-color: -c-border; }
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: -c-border transparent -c-border transparent;
+    -fx-border-width: 1 0 1 0;
+    -fx-padding: 0;
+    -fx-table-cell-border-color: transparent;
+}
+.table-view:focused { -fx-background-insets: 0; }
+.table-view .column-header-background {
+    -fx-background-color: -c-surface;
+    -fx-border-color: transparent transparent -c-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-size: 40;
+}
+.table-view .column-header .label {
+    -fx-text-fill: -c-text-3;
+    -fx-font-size: 11.5px;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-alignment: center-left;
+    -fx-padding: 0 12;
+}
+.table-view .column-header .arrow { -fx-background-color: -c-primary; }
+.table-view .table-row-cell {
+    -fx-background-color: -c-surface;
+    -fx-border-color: transparent transparent -c-border transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-cell-size: 54;
+}
+.table-view .table-row-cell:hover { -fx-background-color: -c-row-hover; }
+.table-view .table-row-cell:selected { -fx-background-color: -c-row-selected; }
+.table-view .table-row-cell:empty { -fx-background-color: -c-surface; -fx-border-color: transparent; }
+.table-view .table-cell {
+    -fx-text-fill: -c-text;
+    -fx-alignment: center-left;
+    -fx-padding: 0 12;
+    -fx-border-color: transparent;
+}
+.table-view .table-row-cell:selected .table-cell { -fx-text-fill: -c-text; }
+.table-view .mono.table-cell { -fx-font-family: "Cascadia Mono"; -fx-font-size: 12px; -fx-text-fill: -c-text-2; }
+.table-view .figure.table-cell { -fx-font-family: "Bahnschrift"; -fx-font-size: 13.5px; }
+.table-view .placeholder { -fx-background-color: transparent; -fx-padding: 40; }
+.table-view > .virtual-flow > .clipped-container > .sheet > .table-row-cell .table-cell:selected { -fx-background-color: transparent; }
+.empty-icon { -fx-icon-color: -c-text-3; }
+.empty-title { -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 15px; -fx-text-fill: -c-text; }
+.empty-text { -fx-text-fill: -c-text-2; }
+
+.cell-title { -fx-text-fill: -c-text; -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 13px; }
+.cell-sub { -fx-text-fill: -c-text-3; -fx-font-size: 11.5px; }
+.cell-mono { -fx-font-family: "Cascadia Mono"; -fx-font-size: 12px; -fx-text-fill: -c-text-2; }
+.cell-figure { -fx-font-family: "Bahnschrift"; -fx-font-size: 14px; -fx-text-fill: -c-text; }
+.id-tag {
+    -fx-font-family: "Cascadia Mono"; -fx-font-size: 11.5px;
+    -fx-text-fill: -c-text-2;
+    -fx-background-color: -c-surface-3;
+    -fx-background-radius: 6;
+    -fx-padding: 2 7;
+}
+
+.table-footer { -fx-padding: 10 16; }
+.page-size { -fx-pref-width: 78; }
+.pager-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-text-fill: -c-text-2;
+    -fx-min-width: 32;
+    -fx-min-height: 30;
+    -fx-padding: 3 8;
+    -fx-font-family: "Bahnschrift";
+}
+.pager-button:hover { -fx-background-color: -c-surface-3; }
+.pager-button.current { -fx-background-color: -c-primary; -fx-text-fill: -c-on-primary; }
+.pager-button:disabled { -fx-opacity: 0.35; }
+
+.compact-table .table-row-cell { -fx-cell-size: 44; }
+
+/* badges */
+.badge {
+    -fx-background-radius: 7;
+    -fx-padding: 2 9 2 7;
+    -fx-font-size: 11.5px;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-graphic-text-gap: 6;
+}
+.badge-success { -fx-background-color: -c-success-soft; -fx-text-fill: -c-success-text; }
+.badge-success .badge-dot { -fx-fill: -c-success; }
+.badge-warning { -fx-background-color: -c-warning-soft; -fx-text-fill: -c-warning-text; }
+.badge-warning .badge-dot { -fx-fill: -c-warning; }
+.badge-danger { -fx-background-color: -c-danger-soft; -fx-text-fill: -c-danger-text; }
+.badge-danger .badge-dot { -fx-fill: -c-danger; }
+.badge-info { -fx-background-color: -c-info-soft; -fx-text-fill: -c-info-text; }
+.badge-info .badge-dot { -fx-fill: -c-info; }
+.badge-neutral { -fx-background-color: -c-neutral-soft; -fx-text-fill: -c-neutral-text; }
+.badge-neutral .badge-dot { -fx-fill: -c-neutral; }
+.badge-primary { -fx-background-color: -c-violet-soft; -fx-text-fill: -c-violet-text; }
+.badge-primary .badge-dot { -fx-fill: -c-violet-text; }
+
+/* avatars */
+.avatar { -fx-background-radius: 50%; }
+.avatar-text { -fx-font-family: "Segoe UI Semibold"; }
+.avatar-0 { -fx-background-color: #DFF2EF; } .avatar-0 .avatar-text { -fx-text-fill: #08655F; }
+.avatar-1 { -fx-background-color: #E3EFFC; } .avatar-1 .avatar-text { -fx-text-fill: #1B5FAE; }
+.avatar-2 { -fx-background-color: #FDF2D8; } .avatar-2 .avatar-text { -fx-text-fill: #865400; }
+.avatar-3 { -fx-background-color: #ECEAFC; } .avatar-3 .avatar-text { -fx-text-fill: #4E36BF; }
+.avatar-4 { -fx-background-color: #FDE8F0; } .avatar-4 .avatar-text { -fx-text-fill: #A3305F; }
+.avatar-5 { -fx-background-color: #E3F4E6; } .avatar-5 .avatar-text { -fx-text-fill: #006C10; }
+.avatar-stack .avatar { -fx-border-color: -c-surface; -fx-border-width: 2; -fx-border-radius: 50%; }
+
+/* barres de charge */
+.progress-bar > .track { -fx-background-color: -c-surface-3; -fx-background-radius: 6; -fx-background-insets: 0; }
+.progress-bar > .bar { -fx-background-radius: 6; -fx-background-insets: 0; -fx-padding: 3; }
+.health-bar > .bar { -fx-background-color: -c-success; }
+.load-bar > .bar { -fx-padding: 3; }
+.load-low > .bar { -fx-background-color: -c-success; }
+.load-mid > .bar { -fx-background-color: -c-warning; }
+.load-high > .bar { -fx-background-color: -c-danger; }
+.term-bar > .bar { -fx-background-color: -c-primary; -fx-padding: 2; }
+.term-bar.ending > .bar { -fx-background-color: -c-warning; }
+.hero-term > .track { -fx-background-color: rgba(255, 255, 255, 0.10); }
+.hero-term > .bar { -fx-background-color: linear-gradient(to right, #1DB5A1, #2EE6C5); -fx-padding: 3; }
+.timeline-row { -fx-cursor: hand; -fx-background-radius: 8; }
+.timeline-row:hover .list-title { -fx-text-fill: -c-primary-text; }
+
+/* compteur de débit (barres de signal) */
+.signal-bar { -fx-background-color: -c-surface-3; -fx-background-radius: 2; -fx-min-width: 6; -fx-max-width: 6; }
+.signal-bar.on { -fx-background-color: -c-primary; }
+.hero .signal-bar { -fx-background-color: rgba(255, 255, 255, 0.10); }
+.hero .signal-bar.on { -fx-background-color: #2EE6C5; }
+
+/* =============================================================== graphiques */
+
+.chart { -fx-padding: 6 6 0 0; }
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-vertical-grid-lines { -fx-stroke: transparent; }
+.chart-horizontal-grid-lines { -fx-stroke: -c-grid; -fx-stroke-width: 1; }
+.chart-alternative-row-fill, .chart-alternative-column-fill { -fx-fill: transparent; -fx-stroke: transparent; }
+.chart-vertical-zero-line, .chart-horizontal-zero-line { -fx-stroke: -c-axis; }
+.axis { -fx-tick-label-fill: -c-text-3; -fx-tick-label-font-size: 11px; -fx-tick-length: 0; -fx-minor-tick-length: 0; }
+.axis-tick-mark, .axis-minor-tick-mark { -fx-stroke: transparent; }
+.axis:bottom { -fx-border-color: -c-axis transparent transparent transparent; }
+.axis:left { -fx-border-color: transparent; }
+
+.revenue-chart .default-color0.chart-series-area-line { -fx-stroke: CHART_COLOR_1; -fx-stroke-width: 2px; }
+.revenue-chart .default-color0.chart-series-area-fill { -fx-fill: -c-area-fill; }
+.revenue-chart .default-color0.chart-area-symbol {
+    -fx-background-color: CHART_COLOR_1, -c-surface;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 6, 4;
+    -fx-padding: 4;
+}
+.revenue-chart .chart-area-symbol:hover { -fx-scale-x: 1.5; -fx-scale-y: 1.5; -fx-cursor: hand; }
+
+.tooltip {
+    -fx-background-color: -c-ink-2;
+    -fx-text-fill: -c-ink-strong;
+    -fx-background-radius: 8;
+    -fx-padding: 7 10;
+    -fx-font-size: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 12, 0, 0, 4);
+}
+
+.values-table { -fx-padding: 0 4; }
+.values-head {
+    -fx-text-fill: -c-text-3;
+    -fx-font-size: 11.5px;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-padding: 8 10;
+    -fx-background-color: -c-surface-2;
+}
+.values-cell {
+    -fx-text-fill: -c-text;
+    -fx-padding: 8 10;
+    -fx-border-color: transparent transparent -c-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.values-cell.num { -fx-alignment: center-right; -fx-font-family: "Bahnschrift"; }
+.center { -fx-alignment: center; }
+.allowed { -fx-text-fill: -c-success-text; }
+.denied { -fx-text-fill: -c-text-3; }
+.check-icon { -fx-icon-color: -c-primary-text; }
+.transparent-scroll, .transparent-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+
+.matrix-dot {
+    -fx-min-width: 18; -fx-min-height: 18; -fx-max-width: 18; -fx-max-height: 18;
+    -fx-background-radius: 9;
+    -fx-background-color: -c-primary-soft;
+}
+.matrix-dot .ikonli-font-icon { -fx-icon-color: -c-primary-text; }
+.matrix-none { -fx-min-width: 8; -fx-min-height: 2; -fx-max-width: 8; -fx-max-height: 2; -fx-background-color: -c-border-strong; }
+.matrix-group { -fx-font-family: "Bahnschrift"; -fx-text-fill: -c-primary-text; -fx-font-size: 11px; -fx-padding: 12 10 4 10; }
+
+/* =============================================================== onglets */
+
+.app-tabs > .tab-header-area { -fx-padding: 0 0 12 0; }
+.app-tabs > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 7 14;
+    -fx-background-radius: 9;
+    -fx-cursor: hand;
+}
+.app-tabs > .tab-header-area > .tab-header-background { -fx-background-color: transparent; }
+.app-tabs > .tab-header-area > .headers-region > .tab .tab-label { -fx-text-fill: -c-text-2; -fx-font-family: "Segoe UI Semibold"; }
+.app-tabs > .tab-header-area > .headers-region > .tab:hover { -fx-background-color: -c-surface-3; }
+.app-tabs > .tab-header-area > .headers-region > .tab:selected { -fx-background-color: -c-surface; -fx-effect: dropshadow(gaussian, -c-shadow-strong, 5, 0, 0, 1); }
+.app-tabs > .tab-header-area > .headers-region > .tab:selected .tab-label { -fx-text-fill: -c-text; }
+.app-tabs > .tab-header-area > .headers-region > .tab:selected .ikonli-font-icon { -fx-icon-color: -c-primary-text; }
+.app-tabs > .tab-header-area > .headers-region > .tab:selected .focus-indicator { -fx-border-color: transparent; }
+.app-tabs > .tab-content-area { -fx-background-color: transparent; -fx-padding: 0; }
+.tab-pane { -fx-background-color: transparent; }
+
+/* =============================================================== offres */
+
+.offer-grid { -fx-padding: 0; }
+.offer-card {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 18;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 18;
+    -fx-effect: dropshadow(gaussian, -c-shadow, 14, 0, 0, 3);
+}
+.offer-card:hover { -fx-border-color: -c-primary; -fx-effect: dropshadow(gaussian, -c-shadow-strong, 26, 0, 0, 10); -fx-translate-y: -2; }
+.offer-card.archived { -fx-opacity: 0.65; }
+.offer-card.featured { -fx-border-color: -c-primary; -fx-border-width: 1.5; }
+.offer-head { -fx-background-radius: 18 18 0 0; -fx-padding: 18 20 16 20; }
+.offer-head.tech-fibre { -fx-background-color: linear-gradient(to bottom right, #0A2A2B, #0B3F3C); }
+.offer-head.tech-adsl { -fx-background-color: linear-gradient(to bottom right, #1A1F2E, #283049); }
+.offer-head.tech-4g { -fx-background-color: linear-gradient(to bottom right, #14213A, #1C3460); }
+.offer-head.tech-5g { -fx-background-color: linear-gradient(to bottom right, #221A3E, #362A66); }
+.offer-head .label { -fx-text-fill: #EAF5F3; }
+.offer-tech { -fx-font-family: "Bahnschrift"; -fx-font-size: 11px; -fx-text-fill: #8FDCCF !important; }
+.offer-name { -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 16px; }
+.offer-speed { -fx-font-family: "Bahnschrift"; -fx-font-size: 40px; }
+.offer-speed-unit { -fx-font-family: "Bahnschrift"; -fx-font-size: 15px; -fx-text-fill: #8FA7AC !important; }
+.offer-head .signal-bar { -fx-background-color: rgba(255, 255, 255, 0.12); }
+.offer-head .signal-bar.on { -fx-background-color: #2EE6C5; }
+.offer-head .ikonli-font-icon { -fx-icon-color: #2EE6C5; }
+.offer-body { -fx-padding: 16 20 18 20; }
+.offer-price { -fx-font-family: "Bahnschrift"; -fx-font-size: 26px; -fx-text-fill: -c-text; }
+.offer-feature { -fx-text-fill: -c-text-2; -fx-graphic-text-gap: 8; }
+.offer-subs { -fx-text-fill: -c-text-2; -fx-graphic-text-gap: 8; }
+.offer-share > .bar { -fx-background-color: -c-primary; -fx-padding: 2; }
+.featured-tag {
+    -fx-background-color: #2EE6C5; -fx-text-fill: #03201C !important;
+    -fx-background-radius: 6; -fx-padding: 2 8; -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 11px;
+}
+.card-actions { -fx-padding: 12 0 0 0; -fx-border-color: -c-border transparent transparent transparent; -fx-border-width: 1 0 0 0; }
+
+/* =============================================================== dialogues */
+
+.app-dialog {
+    -fx-background-color: transparent, -c-surface;
+    -fx-background-insets: 0, 16;
+    -fx-background-radius: 0, 18;
+    -fx-border-color: transparent;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.32), 32, 0, 0, 10);
+}
+.app-dialog > .content { -fx-padding: 26 28 8 28; }
+.app-dialog > .button-bar > .container { -fx-padding: 14 28 24 28; }
+.app-dialog .header-panel { -fx-background-color: transparent; }
+.dialog-header { -fx-padding: 0 0 16 0; -fx-border-color: transparent transparent -c-border transparent; -fx-border-width: 0 0 1 0; }
+.dialog-title { -fx-font-family: "Bahnschrift"; -fx-font-size: 20px; -fx-text-fill: -c-text; }
+.dialog-subtitle { -fx-text-fill: -c-text-2; }
+.dialog-message { -fx-text-fill: -c-text; -fx-font-size: 13.5px; -fx-line-spacing: 2; }
+
+.info-tile {
+    -fx-background-color: -c-surface-2;
+    -fx-background-radius: 12;
+    -fx-padding: 12 14;
+}
+.info-label { -fx-text-fill: -c-text-3; -fx-font-size: 11.5px; -fx-font-family: "Segoe UI Semibold"; -fx-graphic-text-gap: 6; }
+.info-label .ikonli-font-icon { -fx-icon-color: -c-text-3; }
+.info-value { -fx-text-fill: -c-text; -fx-font-size: 13.5px; -fx-font-family: "Segoe UI Semibold"; }
+.ticket-description {
+    -fx-background-color: -c-surface-2;
+    -fx-background-radius: 12;
+    -fx-padding: 14 16;
+    -fx-text-fill: -c-text;
+    -fx-font-size: 13.5px;
+}
+
+.invoice-doc { -fx-padding: 4; }
+.invoice-company { -fx-font-family: "Bahnschrift"; -fx-font-size: 17px; -fx-text-fill: -c-text; }
+.invoice-title { -fx-font-family: "Bahnschrift"; -fx-font-size: 26px; -fx-text-fill: -c-primary-text; }
+.invoice-lines { -fx-border-color: -c-border; -fx-border-radius: 12; -fx-background-radius: 12; }
+.total-row { -fx-padding: 4 10; }
+.total-row .label { -fx-text-fill: -c-text-2; }
+.total-row-strong {
+    -fx-padding: 10;
+    -fx-background-color: -c-primary-soft;
+    -fx-background-radius: 10;
+}
+.total-row-strong .label { -fx-text-fill: -c-primary-text; -fx-font-family: "Bahnschrift"; -fx-font-size: 16px; }
+
+.matrix { -fx-hgap: 0; -fx-vgap: 0; }
+
+/* =============================================================== notifications */
+
+.toast {
+    -fx-background-color: -c-ink-2;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: -c-ink-line;
+    -fx-border-width: 1;
+    -fx-padding: 12 10 12 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 22, 0, 0, 8);
+}
+.toast-text { -fx-text-fill: -c-ink-strong; -fx-font-size: 13px; }
+.toast .icon-button .ikonli-font-icon { -fx-icon-color: -c-ink-text; }
+.toast .icon-button:hover { -fx-background-color: -c-ink-3; }
+.toast-success .toast-icon { -fx-icon-color: #53C556; }
+.toast-error .toast-icon { -fx-icon-color: #FF8A8B; }
+.toast-warning .toast-icon { -fx-icon-color: #FBC94A; }
+.toast-info .toast-icon { -fx-icon-color: #2EE6C5; }
+
+/* =============================================================== connexion & configuration */
+
+.login-view { -fx-background-color: -c-login-gradient; }
+.login-canvas { -fx-background-color: transparent; }
+.login-brand { -fx-padding: 44 56; }
+.login-brand .label { -fx-text-fill: #EAF5F3; }
+.login-headline { -fx-font-family: "Bahnschrift"; -fx-font-size: 38px; -fx-line-spacing: 2; }
+.login-headline-accent { -fx-font-family: "Bahnschrift"; -fx-font-size: 38px; -fx-text-fill: #2EE6C5 !important; }
+.login-sub { -fx-text-fill: #8FA7AC !important; -fx-font-size: 14.5px; }
+.login-stat-value { -fx-font-family: "Bahnschrift"; -fx-font-size: 24px; }
+.login-stat-label { -fx-text-fill: #8FA7AC !important; -fx-font-size: 11.5px; }
+.login-stat { -fx-padding: 0 22 0 0; -fx-border-color: transparent rgba(255, 255, 255, 0.10) transparent transparent; -fx-border-width: 0 1 0 0; }
+.login-stat.last { -fx-border-color: transparent; }
+.login-foot { -fx-text-fill: #567278 !important; -fx-font-size: 12px; }
+.login-brand .brand-word { -fx-font-size: 22px; }
+.login-brand .brand-word-accent { -fx-font-size: 22px; -fx-text-fill: #2EE6C5; }
+.login-brand .hero-eyebrow { -fx-text-fill: #2EE6C5; }
+.login-form-side { -fx-padding: 40 56 40 20; }
+.login-card {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 22;
+    -fx-border-color: rgba(255, 255, 255, 0.06);
+    -fx-border-radius: 22;
+    -fx-padding: 34 34 26 34;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 50, 0, 0, 18);
+}
+.login-title { -fx-font-family: "Bahnschrift"; -fx-font-size: 28px; -fx-text-fill: -c-text; }
+.login-subtitle { -fx-text-fill: -c-text-2; -fx-font-size: 13px; }
+.login-secure { -fx-text-fill: -c-text-3; -fx-font-size: 11.5px; -fx-graphic-text-gap: 6; }
+.login-secure .ikonli-font-icon { -fx-icon-color: -c-primary-text; }
+.input-group {
+    -fx-background-color: -c-input;
+    -fx-border-color: -c-border-strong;
+    -fx-border-radius: 11;
+    -fx-background-radius: 11;
+    -fx-padding: 2 6 2 12;
+}
+.input-group:focus-within {
+    -fx-border-color: -c-primary;
+    -fx-effect: dropshadow(gaussian, rgba(20, 184, 158, 0.28), 7, 0.45, 0, 0);
+}
+.input-group.invalid { -fx-border-color: -c-danger; }
+.input-group.invalid:focus-within {
+    -fx-border-color: -c-danger;
+    -fx-effect: dropshadow(gaussian, rgba(220, 60, 61, 0.22), 6, 0.4, 0, 0);
+}
+.input-group.invalid .input-icon { -fx-icon-color: -c-danger; }
+.input-icon { -fx-icon-color: -c-text-3; }
+.input-group:focus-within .input-icon { -fx-icon-color: -c-primary-text; }
+.input-group .bare-input {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: null;
+    -fx-padding: 10 4;
+    -fx-font-size: 14px;
+}
+.input-addon { -fx-padding: 5; -fx-min-width: 28; -fx-min-height: 28; }
+
+.setup-view { -fx-background-color: -c-login-gradient; -fx-padding: 40; }
+.setup-card { -fx-padding: 34 36; -fx-background-radius: 20; -fx-border-radius: 20; }
+.setup-title { -fx-font-family: "Bahnschrift"; -fx-font-size: 24px; -fx-text-fill: -c-text; }
+.setup-subtitle { -fx-text-fill: -c-text-2; -fx-font-size: 13.5px; }
+
+/* =============================================================== profil */
+
+.profile-cover {
+    -fx-background-color:
+        radial-gradient(center 85% 10%, radius 70%, rgba(46, 230, 197, 0.25), transparent),
+        linear-gradient(to right, -c-ink, -c-ink-3);
+    -fx-background-radius: 16 16 0 0;
+    -fx-min-height: 96; -fx-pref-height: 96;
+}
+.profile-name { -fx-font-family: "Bahnschrift"; -fx-font-size: 24px; -fx-text-fill: -c-text; }
+.profile-avatar-ring { -fx-background-color: -c-surface; -fx-background-radius: 50%; -fx-padding: 4; }
+.profile-row {
+    -fx-padding: 10 0;
+    -fx-border-color: -c-border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+.pref-row { -fx-padding: 12 14; -fx-background-color: -c-surface-2; -fx-background-radius: 12; }
+
+/* =============================================================== défilement */
+
+.scroll-bar { -fx-background-color: transparent; -fx-padding: 2; }
+.scroll-bar .thumb { -fx-background-color: -c-border-strong; -fx-background-radius: 6; }
+.scroll-bar .thumb:hover { -fx-background-color: -c-text-3; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; -fx-pref-height: 0; -fx-pref-width: 0; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-padding: 0; }
+.scroll-bar:vertical { -fx-pref-width: 10; }
+.scroll-bar:horizontal { -fx-pref-height: 10; }
+.scroll-pane > .corner { -fx-background-color: transparent; }
+.sidebar .scroll-bar .thumb { -fx-background-color: -c-ink-3; }
+
+/* =============================================================== calendrier */
+
+.date-picker-popup {
+    -fx-background-color: -c-surface;
+    -fx-border-color: -c-border;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, -c-shadow-strong, 20, 0, 0, 6);
+}
+.date-picker-popup > .month-year-pane { -fx-background-color: -c-surface-2; -fx-background-radius: 12 12 0 0; }
+.date-picker-popup .spinner .label { -fx-text-fill: -c-text; -fx-font-family: "Segoe UI Semibold"; }
+.date-picker-popup .day-name-cell, .date-picker-popup .week-number-cell { -fx-text-fill: -c-text-3; }
+.date-picker-popup .date-cell { -fx-background-color: transparent; -fx-text-fill: -c-text; -fx-background-radius: 7; }
+.date-picker-popup .date-cell:hover { -fx-background-color: -c-surface-3; }
+.date-picker-popup .selected { -fx-background-color: -c-primary; -fx-text-fill: -c-on-primary; }
+.date-picker-popup .today { -fx-border-color: -c-primary; -fx-border-radius: 7; }
+.date-picker-popup .previous-month, .date-picker-popup .next-month { -fx-text-fill: -c-text-3; }

@@ -1,0 +1,99 @@
+@startuml packages
+title ISP Automation System - Diagramme de packages
+skinparam packageStyle folder
+left to right direction
+
+package "com.example.isp_automation_system" as boot {
+  class Launcher
+  class HelloApplication
+}
+
+package "com.isp.ui" as ui {
+  class App
+  class LoginView
+  class MainLayout
+  class ConnectionErrorView
+  class DatabaseSettingsView
+  class Theme
+  package "pages" {
+    class DashboardPage
+    class ClientDashboardPage
+    class ClientsPage
+    class OffresPage
+    class AbonnementsPage
+    class FacturesPage
+    class PaiementsPage
+    class ReseauPage
+    class TicketsPage
+    class UtilisateursPage
+    class JournalPage
+    class ProfilPage
+  }
+  package "components" {
+    class DataTable
+    class FormDialog
+    class Toast
+    class ChartCard
+    class NetworkMap
+    class Async
+  }
+}
+
+package "com.isp.service" as service {
+  class AuthService
+  class ClientService
+  class OffreService
+  class AbonnementService
+  class FacturationService
+  class ReseauService
+  class TicketService
+  class UtilisateurService
+  class DashboardService
+  class JournalService
+  class Validators
+  class DemoDataSeeder
+}
+
+package "com.isp.security" as security {
+  class Session
+  enum Permission
+  class PasswordHasher
+}
+
+package "com.isp.model" as model {
+  class "Entités + énumérations" as Entites
+}
+
+package "com.isp.dao" as dao {
+  class UtilisateurDao
+  class ClientDao
+  class OffreDao
+  class AbonnementDao
+  class FactureDao
+  class PaiementDao
+  class EquipementDao
+  class AlerteDao
+  class TicketDao
+  class JournalDao
+}
+
+package "com.isp.db" as db {
+  class Database
+  class Jdbc
+  class DatabaseConfig
+  class DatabaseBootstrap
+  class SchemaMigrator
+}
+
+database "MySQL 8" as mysql
+
+boot ..> ui : App.start()
+ui ..> service : appels (thread de fond via Async)
+ui ..> security : Session.has()
+service ..> security : Session.require()
+service ..> model
+service ..> dao
+dao ..> model
+dao ..> db : Jdbc / Database
+db ..> mysql : JDBC (mysql-connector-j)
+@enduml

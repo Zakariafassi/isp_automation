@@ -1,0 +1,75 @@
+@startuml cas_utilisation
+title ISP Automation System - Diagramme de cas d'utilisation
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Utilisateur" as U
+actor "Administrateur" as A
+actor "Technicien" as T
+actor "Client" as C
+U <|-- A
+U <|-- T
+U <|-- C
+
+rectangle "ISP Automation System" {
+  usecase "S'authentifier" as UC_Login
+  usecase "Modifier son mot de passe" as UC_Pwd
+  usecase "Consulter le tableau de bord" as UC_Dash
+
+  usecase "Gérer les clients" as UC_Clients
+  usecase "Consulter les clients" as UC_VoirClients
+  usecase "Gérer les offres" as UC_Offres
+  usecase "Consulter les offres" as UC_VoirOffres
+  usecase "Gérer les abonnements\n(créer, suspendre, réactiver,\nrenouveler, résilier)" as UC_Abos
+  usecase "Générer les factures mensuelles" as UC_GenFact
+  usecase "Enregistrer / annuler un paiement" as UC_Paie
+  usecase "Consulter ses abonnements,\nfactures et paiements" as UC_MesDonnees
+
+  usecase "Superviser le réseau\n(équipements, état, charge)" as UC_Reseau
+  usecase "Tester la connectivité\nd'un équipement (ping)" as UC_Ping
+  usecase "Traiter / assigner une alerte" as UC_Alerte
+
+  usecase "Créer un ticket" as UC_CreerTicket
+  usecase "Prendre en charge un ticket\n(assigner, démarrer, clôturer)" as UC_GererTicket
+  usecase "Suivre ses tickets" as UC_SuivreTicket
+
+  usecase "Gérer les utilisateurs (staff)" as UC_Users
+  usecase "Consulter le journal d'activité" as UC_Journal
+  usecase "Paramétrer la base de données" as UC_DB
+}
+
+U --> UC_Login
+U --> UC_Pwd
+U --> UC_Dash
+
+A --> UC_Clients
+A --> UC_Offres
+A --> UC_Abos
+A --> UC_GenFact
+A --> UC_Paie
+A --> UC_Reseau
+A --> UC_CreerTicket
+A --> UC_GererTicket
+A --> UC_Users
+A --> UC_Journal
+A --> UC_DB
+
+T --> UC_VoirClients
+T --> UC_Reseau
+T --> UC_GererTicket
+T --> UC_VoirOffres
+
+C --> UC_VoirOffres
+C --> UC_MesDonnees
+C --> UC_CreerTicket
+C --> UC_SuivreTicket
+
+UC_Ping .> UC_Reseau : <<extend>>
+UC_Alerte .> UC_Reseau : <<extend>>
+note bottom of UC_Login
+  Tous les cas d'utilisation exigent une session ouverte.
+  Les droits sont vérifiés par Session.require(Permission).
+  Un client ne voit que ses propres données.
+end note
+@enduml

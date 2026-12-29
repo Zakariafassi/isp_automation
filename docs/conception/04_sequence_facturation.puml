@@ -1,0 +1,45 @@
+@startuml sequence_facturation
+title Séquence - Générer les factures mensuelles
+autonumber
+actor Administrateur
+boundary FacturesPage
+control FacturationService
+participant Session
+participant Database
+participant AbonnementDao
+participant FactureDao
+entity Abonnement
+participant JournalService
+database MySQL
+
+Administrateur -> FacturesPage : choisir la période (AAAA-MM)
+FacturesPage -> FacturationService : genererFactures(periode)
+FacturationService -> Session : require(FACTURES_EDIT)
+FacturationService -> Database : tx(...)
+activate Database
+Database -> AbonnementDao : findActifs()
+AbonnementDao -> MySQL : SELECT abonnements actifs
+AbonnementDao --> Database : List<Abonnement>
+loop pour chaque abonnement actif
+  alt ne couvre pas la période
+    Database -> Database : ignorer
+  else couvre la période
+    Database -> FactureDao : findPeriodes(abonnementId)
+    FactureDao --> Database : périodes déjà facturées
+    Database -> Abonnement : genererFacture(0, periode)
+    alt période déjà facturée
+      Abonnement --> Database : null (déjà facturée)
+    else nouvelle période
+      Abonnement --> Database : Facture (montant = prix de l'offre,\néchéance = émission + 15 j)
+      Database -> FactureDao : insert(facture)
+      FactureDao -> MySQL : INSERT INTO factures
+    end
+  end
+end
+Database -> MySQL : COMMIT
+deactivate Database
+Database --> FacturationService : Generation(creees, dejaFacturees, montantTotal)
+FacturationService -> JournalService : log("Génération des factures ...")
+FacturationService --> FacturesPage : Generation
+FacturesPage --> Administrateur : Toast "n facture(s) créée(s)"
+@enduml

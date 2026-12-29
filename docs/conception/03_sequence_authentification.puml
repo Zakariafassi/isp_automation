@@ -1,0 +1,40 @@
+@startuml sequence_authentification
+title Séquence - S'authentifier
+autonumber
+actor Utilisateur
+boundary LoginView
+control AuthService
+participant UtilisateurDao
+participant ClientDao
+participant PasswordHasher
+participant Session
+participant JournalService
+database MySQL
+
+Utilisateur -> LoginView : saisir e-mail + mot de passe
+LoginView -> AuthService : login(email, password)
+alt champs vides
+  AuthService --> LoginView : ValidationException
+end
+AuthService -> UtilisateurDao : findByEmail(email)
+UtilisateurDao -> MySQL : SELECT * FROM utilisateurs WHERE email = ?
+MySQL --> UtilisateurDao : ligne
+UtilisateurDao --> AuthService : Optional<Utilisateur>
+AuthService -> PasswordHasher : verify(password, hash)
+PasswordHasher --> AuthService : boolean
+alt introuvable ou mot de passe faux
+  AuthService --> LoginView : ValidationException("E-mail ou mot de passe incorrect.")
+else compte désactivé
+  AuthService --> LoginView : ValidationException("Ce compte est désactivé.")
+else succès
+  opt rôle = CLIENT
+    AuthService -> ClientDao : findById(id)
+    ClientDao --> AuthService : Client
+  end
+  AuthService -> Session : open(utilisateur)
+  AuthService -> JournalService : log("Connexion au système")
+  JournalService -> MySQL : INSERT INTO journal_activite
+  AuthService --> LoginView : Utilisateur
+  LoginView -> LoginView : App.showMain() (MainLayout)
+end
+@enduml

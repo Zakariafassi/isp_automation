@@ -1,0 +1,95 @@
+/* ISP Automation — identité « Fibre & Signal », thème sombre (couleurs uniquement). */
+.root {
+    -c-bg: #071114;
+    -c-surface: #0D1A1E;
+    -c-surface-2: #112227;
+    -c-surface-3: #172C32;
+    -c-border: #1A3036;
+    -c-border-strong: #284449;
+    -c-input: #0A161A;
+
+    -c-text: #E5F0EE;
+    -c-text-2: #9DB2B5;
+    -c-text-3: #61787C;
+
+    -c-primary: #1DB5A1;
+    -c-primary-hover: #33C8B4;
+    -c-primary-pressed: #159C8A;
+    -c-primary-soft: #0F2E2C;
+    -c-primary-text: #5FDDC9;
+    -c-on-primary: #03201C;
+    -c-signal: #2EE6C5;
+    -c-signal-soft: rgba(46, 230, 197, 0.14);
+
+    -c-ink: #040B0D;
+    -c-ink-2: #0A171A;
+    -c-ink-3: #102227;
+    -c-ink-line: #14272C;
+    -c-ink-text: #8AA2A7;
+    -c-ink-strong: #EAF5F3;
+    -c-ink-muted: #4C666B;
+    -c-ink-glow: #2EE6C5;
+    -c-sidebar: -c-ink;
+    -c-sidebar-border: -c-ink-line;
+    -c-sidebar-hover: #0B1A1D;
+    -c-sidebar-active: rgba(46, 230, 197, 0.10);
+    -c-sidebar-text: -c-ink-text;
+    -c-sidebar-text-strong: -c-ink-strong;
+    -c-sidebar-muted: -c-ink-muted;
+
+    -c-success: #0AAC23;
+    -c-success-soft: #0E2A17;
+    -c-success-text: #53C556;
+    -c-warning: #FBB315;
+    -c-warning-soft: #2B2210;
+    -c-warning-text: #FBC94A;
+    -c-danger: #DC3C3D;
+    -c-danger-soft: #2E1517;
+    -c-danger-text: #F58A8A;
+    -c-info: #338CED;
+    -c-info-soft: #0D2236;
+    -c-info-text: #8CC0F7;
+    -c-neutral: #5E7276;
+    -c-neutral-soft: #172C32;
+    -c-neutral-text: #9DB2B5;
+    -c-violet-soft: #201B40;
+    -c-violet-text: #B2A6F4;
+
+    -c-row-hover: #112227;
+    -c-row-selected: #0F2E2C;
+    -c-grid: #1E3237;
+    -c-axis: #34494E;
+    -c-shadow: rgba(0, 0, 0, 0.35);
+    -c-shadow-strong: rgba(0, 0, 0, 0.6);
+    -c-overlay-border: rgba(255, 255, 255, 0.10);
+
+    CHART_COLOR_1: #2CC8B2;
+    -c-area-fill: linear-gradient(to bottom, rgba(44, 200, 178, 0.28), rgba(44, 200, 178, 0.0));
+
+    -c-cat-1: #338CED;
+    -c-cat-2: #E76624;
+    -c-cat-3: #00A888;
+    -c-cat-4: #D28E05;
+    -c-cat-5: #E24D8B;
+    -c-cat-6: #0AAC23;
+    -c-cat-7: #9887EF;
+    -c-cat-8: #EB6263;
+
+    -c-login-gradient: linear-gradient(to bottom right, #02080A 0%, #071518 55%, #0A2B2B 100%);
+
+    -fx-base: #13252A;
+    -fx-background: -c-bg;
+    -fx-control-inner-background: -c-input;
+    -fx-control-inner-background-alt: -c-surface-2;
+    -fx-accent: -c-primary;
+    -fx-focus-color: -c-primary;
+    -fx-faint-focus-color: rgba(29, 181, 161, 0.22);
+    -fx-selection-bar: -c-primary;
+    -fx-selection-bar-non-focused: -c-primary-soft;
+    -fx-selection-bar-text: #03201C;
+    -fx-text-base-color: -c-text;
+    -fx-text-background-color: -c-text;
+    -fx-text-inner-color: -c-text;
+    -fx-prompt-text-fill: -c-text-3;
+    -fx-mark-color: -c-text-2;
+}

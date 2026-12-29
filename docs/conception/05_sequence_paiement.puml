@@ -1,0 +1,48 @@
+@startuml sequence_paiement
+title Séquence - Enregistrer un paiement
+autonumber
+actor Administrateur
+boundary PaiementsPage
+control FacturationService
+participant Session
+participant FactureDao
+entity Facture
+participant PaiementDao
+participant Database
+participant JournalService
+database MySQL
+
+Administrateur -> PaiementsPage : choisir facture, montant, mode, date
+PaiementsPage -> FacturationService : enregistrerPaiement(factureId, montant, mode, date)
+FacturationService -> Session : require(PAIEMENTS_EDIT)
+alt mode absent ou date future
+  FacturationService --> PaiementsPage : ValidationException
+end
+FacturationService -> FactureDao : findById(factureId)
+FactureDao -> MySQL : SELECT facture + paiements
+FactureDao --> FacturationService : Facture
+alt facture déjà soldée
+  FacturationService --> PaiementsPage : ValidationException("déjà soldée")
+end
+FacturationService -> Facture : ajouterPaiement(paiement)
+note right of Facture
+  vérifie montant > 0 et <= reste à payer
+  statut = PAYEE si reste < 0,01
+  sinon PARTIELLE
+end note
+alt montant invalide
+  Facture --> FacturationService : IllegalArgumentException
+  FacturationService --> PaiementsPage : ValidationException
+end
+FacturationService -> Database : tx(...)
+activate Database
+Database -> PaiementDao : insert(paiement, factureId)
+PaiementDao -> MySQL : INSERT INTO paiements
+Database -> FactureDao : updateStatut(factureId, statut)
+FactureDao -> MySQL : UPDATE factures SET statut
+Database -> MySQL : COMMIT
+deactivate Database
+FacturationService -> JournalService : log("Paiement de X DH enregistré ...")
+FacturationService --> PaiementsPage : Paiement
+PaiementsPage --> Administrateur : Toast de succès + rafraîchissement
+@enduml

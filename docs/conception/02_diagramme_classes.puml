@@ -1,0 +1,206 @@
+@startuml diagramme_classes
+title ISP Automation System - Diagramme de classes (modèle du domaine)
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "com.isp.model" {
+
+  class Utilisateur {
+    - id : int
+    - nom : String
+    - email : String
+    - motDePasseHache : String
+    - role : Role
+    - actif : boolean
+    - dateCreation : LocalDateTime
+    + aLeRole(r : Role) : boolean
+  }
+
+  class Client {
+    - adresse : String
+    - telephone : String
+    - dateInscription : LocalDate
+    + ajouterAbonnement(a : Abonnement)
+    + ajouterTicket(t : Ticket)
+    + desactiver()
+    + nombreAbonnementsActifs() : long
+  }
+
+  class Technicien {
+    - specialite : String
+  }
+
+  class Offre {
+    - id : int
+    - nom : String
+    - debitMbps : int
+    - prixMensuel : double
+    - dureeMois : int
+    - typeConnexion : TypeConnexion
+    - active : boolean
+  }
+
+  class Abonnement {
+    - id : int
+    - dateDebut : LocalDate
+    - dateFin : LocalDate
+    - statut : StatutAbonnement
+    + suspendre()
+    + reactiver()
+    + resilier()
+    + renouveler()
+    + estActif() : boolean
+    + genererFacture(id : int, periode : String) : Facture
+  }
+
+  class Facture {
+    + {static} DELAI_PAIEMENT_JOURS : int = 15
+    - id : int
+    - numero : String
+    - periode : String
+    - dateEmission : LocalDate
+    - dateEcheance : LocalDate
+    - montant : double
+    - statut : StatutFacture
+    + getMontantPaye() : double
+    + getResteAPayer() : double
+    + ajouterPaiement(p : Paiement)
+    + estPayee() : boolean
+    + estEnRetard() : boolean
+  }
+
+  class Paiement {
+    - id : int
+    - montant : double
+    - date : LocalDate
+    - mode : ModePaiement
+  }
+
+  class Equipement {
+    - id : int
+    - nom : String
+    - type : TypeEquipement
+    - adresseIP : String
+    - localisation : String
+    - etat : EtatEquipement
+    - chargePourcent : int
+    - derniereVerification : LocalDateTime
+    + changerEtat(e : EtatEquipement, idAlerte : int) : Alerte
+    + mettreAJourCharge(pourcent : int, idAlerte : int) : Alerte
+    + estEnLigne() : boolean
+  }
+
+  class Alerte {
+    - id : int
+    - niveau : NiveauAlerte
+    - message : String
+    - date : LocalDateTime
+    - traitee : boolean
+    + assigner(t : Technicien)
+    + marquerTraitee()
+  }
+
+  class Ticket {
+    - id : int
+    - sujet : String
+    - description : String
+    - priorite : PrioriteTicket
+    - statut : StatutTicket
+    - dateOuverture : LocalDateTime
+    - dateCloture : LocalDateTime
+    + assigner(t : Technicien)
+    + demarrer()
+    + cloturer()
+  }
+
+  class JournalActivite {
+    - id : int
+    - action : String
+    - date : LocalDateTime
+  }
+
+  enum Role {
+    ADMIN
+    TECHNICIEN
+    CLIENT
+  }
+  enum TypeConnexion {
+    ADSL
+    FIBRE
+    LTE_4G
+    NR_5G
+  }
+  enum StatutAbonnement {
+    ACTIF
+    SUSPENDU
+    RESILIE
+  }
+  enum StatutFacture {
+    IMPAYEE
+    PARTIELLE
+    PAYEE
+  }
+  enum ModePaiement {
+    ESPECES
+    CARTE
+    VIREMENT
+    CHEQUE
+  }
+  enum TypeEquipement {
+    ROUTEUR
+    SWITCH
+    BORNE
+    SERVEUR
+  }
+  enum EtatEquipement {
+    EN_LIGNE
+    HORS_LIGNE
+    SURCHARGE
+    MAINTENANCE
+  }
+  enum NiveauAlerte {
+    INFO
+    AVERTISSEMENT
+    CRITIQUE
+  }
+  enum PrioriteTicket {
+    BASSE
+    NORMALE
+    HAUTE
+    URGENTE
+  }
+  enum StatutTicket {
+    OUVERT
+    ASSIGNE
+    EN_COURS
+    CLOTURE
+  }
+}
+
+Utilisateur <|-- Client
+Utilisateur <|-- Technicien
+
+Client "1" *-- "0..*" Abonnement : souscrit >
+Abonnement "0..*" --> "1" Offre : porte sur >
+Abonnement "1" *-- "0..*" Facture : génère >
+Facture "1" *-- "0..*" Paiement : réglée par >
+
+Equipement "1" *-- "0..*" Alerte : déclenche >
+Alerte "0..*" --> "0..1" Technicien : assignée à >
+
+Client "1" *-- "0..*" Ticket : ouvre >
+Ticket "0..*" --> "0..1" Technicien : traité par >
+
+JournalActivite "0..*" --> "0..1" Utilisateur : effectuée par >
+
+Utilisateur ..> Role
+Offre ..> TypeConnexion
+Abonnement ..> StatutAbonnement
+Facture ..> StatutFacture
+Paiement ..> ModePaiement
+Equipement ..> TypeEquipement
+Equipement ..> EtatEquipement
+Alerte ..> NiveauAlerte
+Ticket ..> PrioriteTicket
+Ticket ..> StatutTicket
+@enduml

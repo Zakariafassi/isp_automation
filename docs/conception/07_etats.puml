@@ -1,0 +1,37 @@
+@startuml etats_abonnement
+title Diagramme d'états - Abonnement
+[*] --> ACTIF : create()
+ACTIF --> SUSPENDU : suspendre()
+SUSPENDU --> ACTIF : reactiver()
+ACTIF --> ACTIF : renouveler()\n[dateFin += durée de l'offre]
+SUSPENDU --> ACTIF : renouveler()
+RESILIE --> ACTIF : renouveler()
+ACTIF --> RESILIE : resilier()
+SUSPENDU --> RESILIE : resilier()
+note bottom of RESILIE : suspendre() et reactiver()\nsont interdits
+@enduml
+
+@startuml etats_ticket
+title Diagramme d'états - Ticket
+[*] --> OUVERT : create()
+OUVERT --> ASSIGNE : assigner(technicien)
+ASSIGNE --> ASSIGNE : assigner(autre technicien)
+ASSIGNE --> EN_COURS : demarrer()\n[technicien assigné]
+OUVERT --> CLOTURE : cloturer()
+ASSIGNE --> CLOTURE : cloturer()
+EN_COURS --> CLOTURE : cloturer()
+CLOTURE --> [*]
+note right of CLOTURE : ticket clos : plus aucune\naction (ensureOpen)
+@enduml
+
+@startuml etats_facture
+title Diagramme d'états - Facture
+[*] --> IMPAYEE : genererFactures()
+IMPAYEE --> PARTIELLE : ajouterPaiement()\n[reste > 0]
+IMPAYEE --> PAYEE : ajouterPaiement()\n[reste = 0]
+PARTIELLE --> PARTIELLE : ajouterPaiement()\n[reste > 0]
+PARTIELLE --> PAYEE : ajouterPaiement()\n[reste = 0]
+PAYEE --> PARTIELLE : annulerPaiement()\n[il reste des paiements]
+PAYEE --> IMPAYEE : annulerPaiement()\n[plus aucun paiement]
+PARTIELLE --> IMPAYEE : annulerPaiement()\n[plus aucun paiement]
+@enduml

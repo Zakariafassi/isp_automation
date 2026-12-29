@@ -1,0 +1,103 @@
+/* ISP Automation — identité « Fibre & Signal », thème clair (couleurs uniquement). */
+.root {
+    /* plans */
+    -c-bg: #EEF2F1;
+    -c-surface: #FFFFFF;
+    -c-surface-2: #F6F8F8;
+    -c-surface-3: #E9EEED;
+    -c-border: #DFE6E4;
+    -c-border-strong: #C5D0CD;
+    -c-input: #FFFFFF;
+
+    /* encres */
+    -c-text: #0B1A1E;
+    -c-text-2: #4A5D62;
+    -c-text-3: #84969A;
+
+    /* marque : sarcelle « fibre » */
+    -c-primary: #0B7A74;
+    -c-primary-hover: #08655F;
+    -c-primary-pressed: #064F4B;
+    -c-primary-soft: #DFF2EF;
+    -c-primary-text: #08655F;
+    -c-on-primary: #FFFFFF;
+    -c-signal: #14B89E;           /* accent lumineux : indicateurs « en direct » */
+    -c-signal-soft: rgba(20, 184, 158, 0.14);
+
+    /* encre profonde : barre latérale et bandeaux opérationnels */
+    -c-ink: #0A191D;
+    -c-ink-2: #0F2328;
+    -c-ink-3: #153036;
+    -c-ink-line: #1B363C;
+    -c-ink-text: #8FA7AC;
+    -c-ink-strong: #EAF5F3;
+    -c-ink-muted: #567278;
+    -c-ink-glow: #2EE6C5;
+    -c-sidebar: -c-ink;
+    -c-sidebar-border: -c-ink-line;
+    -c-sidebar-hover: #10252A;
+    -c-sidebar-active: rgba(46, 230, 197, 0.10);
+    -c-sidebar-text: -c-ink-text;
+    -c-sidebar-text-strong: -c-ink-strong;
+    -c-sidebar-muted: -c-ink-muted;
+
+    /* états */
+    -c-success: #0AAC23;
+    -c-success-soft: #E3F4E6;
+    -c-success-text: #006C10;
+    -c-warning: #FBB315;
+    -c-warning-soft: #FDF2D8;
+    -c-warning-text: #865400;
+    -c-danger: #DC3C3D;
+    -c-danger-soft: #FBE7E7;
+    -c-danger-text: #B42318;
+    -c-info: #257DE0;
+    -c-info-soft: #E3EFFC;
+    -c-info-text: #1B5FAE;
+    -c-neutral: #94A3A7;
+    -c-neutral-soft: #EDF1F0;
+    -c-neutral-text: #4A5D62;
+    -c-violet-soft: #ECEAFC;
+    -c-violet-text: #4E36BF;
+
+    -c-row-hover: #F3F7F6;
+    -c-row-selected: #E3F3F0;
+    -c-grid: #E7E7E7;
+    -c-axis: #C2C2C2;
+    -c-shadow: rgba(10, 25, 29, 0.05);
+    -c-shadow-strong: rgba(10, 25, 29, 0.16);
+    -c-overlay-border: rgba(11, 11, 11, 0.10);
+
+    /* série unique des graphiques = couleur de marque */
+    CHART_COLOR_1: #0B7A74;
+    -c-area-fill: linear-gradient(to bottom, rgba(11, 122, 116, 0.22), rgba(11, 122, 116, 0.0));
+
+    /* palette catégorielle validée (ordre fixe) */
+    -c-cat-1: #257DE0;
+    -c-cat-2: #F47230;
+    -c-cat-3: #00B894;
+    -c-cat-4: #F2A600;
+    -c-cat-5: #EE7FAC;
+    -c-cat-6: #008A17;
+    -c-cat-7: #6A4CE2;
+    -c-cat-8: #EC4647;
+
+    -c-login-gradient: linear-gradient(to bottom right, #061216 0%, #0A1F24 55%, #0D3A3A 100%);
+
+    /* intégration des contrôles Modena */
+    -fx-base: #FFFFFF;
+    -fx-background: -c-bg;
+    -fx-control-inner-background: -c-input;
+    -fx-control-inner-background-alt: -c-surface-2;
+    -fx-accent: -c-primary;
+    -fx-focus-color: -c-primary;
+    -fx-faint-focus-color: rgba(11, 122, 116, 0.16);
+    -fx-selection-bar: -c-primary;
+    -fx-selection-bar-non-focused: -c-primary-soft;
+    -fx-selection-bar-text: #FFFFFF;
+    -fx-text-base-color: -c-text;
+    -fx-text-background-color: -c-text;
+    -fx-text-inner-color: -c-text;
+    -fx-prompt-text-fill: -c-text-3;
+    -fx-mark-color: -c-text-2;
+}
